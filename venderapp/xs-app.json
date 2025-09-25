@@ -1,0 +1,19 @@
+{
+  "welcomeFile": "/index.html",
+  "authenticationMethod": "none",
+  "routes": [
+    {
+      "source": "^(.*)$",
+      "target": "$1",
+      "localDir": "./"
+    },
+    {
+      "source": "^/api/(.*)$",
+      "destination": "VENDER_DESTINATION",
+      "csrfProtection": false
+    }
+  ],
+  "headers": {
+    "X-Frame-Options": "SAMEORIGIN"
+  }
+}

@@ -1,0 +1,27 @@
+ID: venderapp
+_schema-version: "3.2"
+version: 1.0.0
+parameters:
+  hcp-deployer-allow-undeploy: true
+modules:
+  - name: venderapp-html5
+    type: html5
+    # Use the Vite build output directory so the MTA packages the production build
+    path: dist
+    requires:
+      - name: venderapp-destination
+    properties:
+      memory: 64M
+      disk_quota: 64M
+      buildpack: staticfile_buildpack
+    parameters:
+      build-parameters:
+        enabled: true
+resources:
+  - name: venderapp-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+      resource-type: destination
+      description: "Destination service for backend API calls"
